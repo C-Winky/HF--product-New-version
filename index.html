@@ -588,6 +588,10 @@ s{color:var(--tx3);font-weight:600}
 .revenue-line .area{fill:url(#revenueArea)}
 .revenue-line .line{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 4px rgba(124,107,255,.18))}
 .revenue-line .dot-last{fill:var(--acc);stroke:#fff;stroke-width:3;filter:drop-shadow(0 2px 4px rgba(124,107,255,.28))}
+.product-data-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.product-data-period{display:inline-flex;align-items:center;padding:3px;background:#ECE9F8;border-radius:10px}
+.product-data-period button{min-width:36px;height:25px;padding:0 9px;border:0;border-radius:8px;background:transparent;color:var(--tx3);font-size:10px;font-weight:900;cursor:pointer}
+.product-data-period button.on{background:#fff;color:var(--acc);box-shadow:0 2px 7px rgba(74,61,140,.13)}
 
 .list{background:var(--card);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px}
 .li{display:flex;align-items:center;gap:13px;padding:14px 16px;border-bottom:1px solid var(--line)}
@@ -2057,7 +2061,6 @@ img.avv{object-fit:cover;display:block}
           <div class="filterbar">
             <div class="chips" id="prodChips">
               <div class="chip on" data-f="opp">✨ For you</div>
-              <div class="chip" data-f="all">All</div>
               <div class="chip" data-f="gmv">🔥 High GMV</div>
               <div class="chip" data-f="ads">📢 Running ads</div>
               <div class="chip" data-f="sample">🎁 Free sample</div>
@@ -3423,7 +3426,7 @@ function revenueTrendLine(g){
   const path=up?'M5 62 C32 61 42 55 62 54 C88 52 99 48 116 49 C139 50 148 39 169 38 C193 37 205 45 223 41 C245 37 250 24 274 22 C291 20 302 17 315 16':'M5 18 C34 20 43 25 64 27 C91 29 100 35 119 34 C143 33 153 43 172 44 C196 46 206 49 225 52 C251 56 275 61 315 63';
   const endY=up?16:63;
   const area=`${path} L315 72 L5 72 Z`;
-  return `<svg viewBox="0 0 320 76" preserveAspectRatio="none" aria-label="7 day revenue trend"><defs><linearGradient id="revenueArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C6BFF" stop-opacity=".20"/><stop offset=".7" stop-color="#7C6BFF" stop-opacity=".06"/><stop offset="1" stop-color="#7C6BFF" stop-opacity="0"/></linearGradient></defs><path class="grid" d="M5 72H315"/><path class="area" d="${area}"/><path class="line" vector-effect="non-scaling-stroke" d="${path}"/><circle class="dot-last" vector-effect="non-scaling-stroke" cx="315" cy="${endY}" r="4.5"/></svg>`;
+  return `<svg viewBox="0 0 320 76" preserveAspectRatio="none" aria-label="7 day GMV trend"><defs><linearGradient id="revenueArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C6BFF" stop-opacity=".20"/><stop offset=".7" stop-color="#7C6BFF" stop-opacity=".06"/><stop offset="1" stop-color="#7C6BFF" stop-opacity="0"/></linearGradient></defs><path class="grid" d="M5 72H315"/><path class="area" d="${area}"/><path class="line" vector-effect="non-scaling-stroke" d="${path}"/><circle class="dot-last" vector-effect="non-scaling-stroke" cx="315" cy="${endY}" r="4.5"/></svg>`;
 }
 function parseGmv(g){const n=parseFloat(g.replace(/[$,]/g,''));return g.includes('M')?n*1e6:g.includes('K')?n*1e3:n}
 const MOM_BANDS=['DECLINING','STABLE','GROWING','EXPLOSIVE'];
@@ -3527,6 +3530,7 @@ function prodAdvice(id){
   return byVerdict[V.v];
 }
 const prodDemo={id:null,inShowcase:false,highComm:true,sampleEligible:true,verdict:null};
+let prodDataWindow='7d';
 function prodDemoFooter(p,id){
   if(prodDemo.inShowcase){
     if(prodDemo.highComm) return `<button class="btn flat" data-action="toast" data-msg="This product is already in your showcase">In showcase \u2713</button><button class="btn pri" data-action="toast-acc" data-msg="Link switched \u2014 you now earn ${p.comm}% \u2713">\u26a1 Switch link \u2192 ${p.comm}%</button>`;
@@ -3628,23 +3632,23 @@ function renderProd(id,openPage=true){
       </div>
     </div>
 
-    <div class="sec-h">Product Data</div>
+    <div class="sec-h product-data-head"><span>Product Data</span><span class="product-data-period"><button class="${prodDataWindow==='7d'?'on':''}" data-action="product-data-window" data-window="7d">7d</button><button class="${prodDataWindow==='28d'?'on':''}" data-action="product-data-window" data-window="28d">28d</button></span></div>
     <div class="vp-card">
       <div class="ovstats">
-        <div class="it"><div class="v num">${p.gmvW}</div><div class="l">GMV / wk</div></div>
-        <div class="it"><div class="v num">${p.sold}</div><div class="l">Sold / wk</div></div>
-        <div class="it"><div class="v num">${nvids}</div><div class="l">Videos</div></div>
-        <div class="it"><div class="v num ${p.growth>=0?'up':'down'}">${p.growth>=0?'\u2191':'\u2193'}${Math.abs(p.growth)}%</div><div class="l">Growth</div></div>
+        <div class="it"><div class="v num">${scaleNum(p.gmvW,prodDataWindow==='28d'?4:1)}</div><div class="l">GMV</div></div>
+        <div class="it"><div class="v num">${scaleNum(p.sold,prodDataWindow==='28d'?4:1)}</div><div class="l">Sold</div></div>
+        <div class="it"><div class="v num">${prodDataWindow==='28d'?nvids*4:nvids}</div><div class="l">Videos</div></div>
+        <div class="it"><div class="v num ${p.growth>=0?'up':'down'}">${p.growth>=0?'\u2191':'\u2193'}${Math.abs(prodDataWindow==='28d'?Math.round(p.growth*4*10)/10:p.growth)}%</div><div class="l">Growth</div></div>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-        <span style="font-size:11px;font-weight:700;color:var(--tx2)">Revenue trend \u00b7 7d</span>
+        <span style="font-size:11px;font-weight:700;color:var(--tx2)">GMV trend \u00b7 ${prodDataWindow}</span>
       </div>
       <div class="revenue-line">${revenueTrendLine(p.growth)}</div>
     </div>
 
     <div class="vp-card">
       <div style="font-size:17px;font-weight:800" class="num">${p.gmvW}</div>
-      <div style="font-size:9.5px;color:var(--tx3);font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-top:1px">Revenue by channel</div>
+      <div style="font-size:9.5px;color:var(--tx3);font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-top:1px">GMV by channel</div>
       <div class="chbar">
         <div style="width:${ch.video}%;background:var(--acc)"></div>
         <div style="width:${ch.live}%;background:var(--acc2);opacity:.55"></div>
@@ -4455,6 +4459,7 @@ document.addEventListener('click',e=>{
     case 'sheet-close': closeSheets(); break;
     case 'sheet-close-goto': closeSheets(); go(el.dataset.tab); closeAllPages(); break;
     case 'prod': renderProd(el.dataset.id); break;
+    case 'product-data-window': prodDataWindow=el.dataset.window; if(prodDemo.id)renderProd(prodDemo.id,false); break;
     case 'creator-detail': renderCreatorDetail(el.dataset.creator); break;
     case 'prod-share':{ const p=PRODUCTS[el.dataset.id]; if(!p)break;
       const shareData={title:p.name,text:`${p.name} · ${p.priceD} · ${p.comm}% commission`,url:location.href.split('?')[0]+'?product='+el.dataset.id};
