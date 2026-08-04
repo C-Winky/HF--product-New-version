@@ -788,6 +788,29 @@ s{color:var(--tx3);font-weight:600}
 .modal .mi{width:52px;height:52px;border-radius:16px;background:linear-gradient(140deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:22px}
 .modal h3{font-size:19px;font-weight:800;margin-bottom:7px}
 .modal p{font-size:13.5px;color:var(--tx2);font-weight:500;line-height:1.5;margin-bottom:18px}
+.sample-modal-scrim{position:absolute;inset:0;background:rgba(25,22,46,.52);opacity:0;pointer-events:none;transition:opacity .24s;z-index:92;display:flex;align-items:flex-end}
+.sample-modal-scrim.on{opacity:1;pointer-events:auto}
+.sample-modal{width:100%;background:#fff;border-radius:28px 28px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -18px 50px rgba(50,42,110,.18);transform:translateY(105%);transition:transform .32s cubic-bezier(.32,.72,0,1)}
+.sample-modal-scrim.on .sample-modal{transform:none}
+.sample-modal-handle{width:46px;height:5px;border-radius:99px;background:#D9D6E8;margin:0 auto 17px}
+.sample-modal-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px}
+.sample-modal-title{flex:1;min-width:0}.sample-modal-title h3{font-size:21px;line-height:1.2;font-weight:850;margin-bottom:5px}.sample-modal-title p{font-size:12.5px;line-height:1.4;color:var(--tx2);font-weight:600}
+.sample-modal-close{width:42px;height:42px;flex:0 0 42px;border:0;border-radius:13px;background:var(--acc-softer);color:var(--acc);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sample-modal-close svg{width:19px;height:19px}
+.sample-product{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding:12px;background:var(--acc-softer);border-radius:18px}
+.sample-product img{width:58px;height:58px;border-radius:14px;object-fit:cover;background:#fff}.sample-product-name{font-size:13.5px;font-weight:800;line-height:1.35;margin-bottom:4px}.sample-product-store{font-size:11.5px;color:var(--tx2);font-weight:600}
+.sample-eligibility{border:1.5px solid var(--acc-soft);border-radius:19px;padding:15px 16px;margin-bottom:18px;background:linear-gradient(145deg,#fff 45%,#F8F6FF)}
+.sample-eligibility-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;font-size:13.5px;font-weight:800}.sample-met{color:var(--acc);font-size:11.5px;background:var(--acc-softer);border-radius:99px;padding:5px 9px;white-space:nowrap}
+.sample-metrics{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:13px}.sample-metric span{display:block;font-size:9.5px;color:var(--tx3);font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-bottom:3px}.sample-metric strong{font-size:22px;line-height:1;font-weight:850}
+.sample-progress{height:7px;background:var(--acc-soft);border-radius:99px;overflow:hidden;margin-bottom:8px}.sample-progress i{display:block;width:100%;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.sample-update{font-size:10.5px;color:var(--tx3);font-weight:600}.sample-claim{width:100%;border:0;border-radius:16px;padding:15px 18px;background:var(--acc);color:#fff;font-family:inherit;font-size:15px;font-weight:850;box-shadow:0 10px 24px rgba(124,107,255,.3);cursor:pointer}
+.sample-step[hidden]{display:none!important}
+.sample-sku-head{display:flex;align-items:center;gap:11px;margin-bottom:17px}.sample-sku-back,.sample-sku-x{width:42px;height:42px;flex:0 0 42px;border:0;border-radius:13px;background:var(--acc-softer);color:var(--acc);display:flex;align-items:center;justify-content:center;cursor:pointer}.sample-sku-back svg,.sample-sku-x svg{width:19px;height:19px}.sample-sku-heading{flex:1;min-width:0}.sample-sku-heading h3{font-size:20px;font-weight:850;line-height:1.2;margin-bottom:4px}.sample-sku-heading p{font-size:12px;color:var(--tx2);font-weight:600}
+.sample-sku-product{display:flex;align-items:center;gap:12px;padding:12px;background:var(--acc-softer);border-radius:18px;margin-bottom:18px}.sample-sku-product img{width:64px;height:64px;border-radius:14px;object-fit:cover;background:#fff}.sample-sku-product-name{font-size:13px;font-weight:800;line-height:1.3;margin-bottom:4px}.sample-sku-selected{font-size:11.5px;color:var(--acc);font-weight:800;margin-bottom:3px}.sample-sku-store{font-size:10.5px;color:var(--tx3);font-weight:600}
+.sample-option-label{font-size:10.5px;color:var(--tx2);font-weight:850;letter-spacing:.055em;text-transform:uppercase;margin:0 0 9px 2px}.sample-flavors{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:17px}.sample-flavor{border:1.5px solid var(--line2);background:#fff;border-radius:15px;padding:7px;color:var(--tx2);font-family:inherit;font-size:11px;font-weight:800;cursor:pointer}.sample-flavor i{display:block;height:74px;border-radius:11px;margin-bottom:7px;background:linear-gradient(145deg,#B9AFFF,#7968FF)}.sample-flavor:nth-child(2) i{background:linear-gradient(145deg,#DED8FF,#9C8DFF)}.sample-flavor:nth-child(3) i{background:linear-gradient(145deg,#F0EEFF,#B7AEFF)}.sample-flavor.on{border-color:var(--acc);color:var(--acc);background:var(--acc-softer);box-shadow:0 0 0 2px rgba(124,107,255,.08)}
+.sample-packs{display:flex;gap:9px;margin-bottom:20px}.sample-pack{min-width:122px;border:1.5px solid var(--line2);border-radius:13px;padding:11px 14px;background:#fff;color:var(--tx2);font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}.sample-pack.on{border-color:var(--acc);background:var(--acc-softer);color:var(--acc)}.sample-pack:disabled{opacity:.42;cursor:not-allowed}
+.sample-confirm{width:100%;border:0;border-radius:16px;padding:15px 18px;background:var(--acc);color:#fff;font-family:inherit;font-size:15px;font-weight:850;box-shadow:0 10px 24px rgba(124,107,255,.3);cursor:pointer}
+.sample-success{text-align:center;padding-top:4px}.sample-success-icon{width:70px;height:70px;border-radius:22px;margin:0 auto 20px;background:var(--acc-softer);color:var(--acc);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(124,107,255,.16)}.sample-success-icon svg{width:34px;height:34px}.sample-success h3{font-size:21px;font-weight:850;line-height:1.25;margin-bottom:8px}.sample-success-sub{max-width:280px;margin:0 auto 20px;font-size:12.5px;color:var(--tx2);font-weight:600;line-height:1.55}.sample-success-product{display:flex;align-items:center;gap:12px;padding:13px;text-align:left;background:var(--acc-softer);border:1px solid var(--acc-soft);border-radius:18px;margin-bottom:21px}.sample-success-product img{width:60px;height:60px;border-radius:14px;object-fit:cover;background:#fff}.sample-success-name{font-size:13px;font-weight:800;line-height:1.3;margin-bottom:4px}.sample-success-state{font-size:11.5px;color:var(--acc);font-weight:800;margin-bottom:3px}.sample-success-sku{font-size:10.5px;color:var(--tx2);font-weight:600}.sample-back-product{width:100%;border:0;border-radius:16px;padding:15px 18px;background:var(--acc);color:#fff;font-family:inherit;font-size:15px;font-weight:850;box-shadow:0 10px 24px rgba(124,107,255,.3);cursor:pointer}
 .confetti{position:absolute;inset:0;pointer-events:none;z-index:85;overflow:hidden}
 .confetti i{position:absolute;width:9px;height:9px;top:-12px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(120vh) rotate(720deg);opacity:.2}}
@@ -2928,6 +2951,37 @@ img.avv{object-fit:cover;display:block}
           <div class="btnrow"><button class="btn flat" data-action="modal-close" id="modalNo">Not yet</button><button class="btn pri" id="modalGo">Confirm</button></div>
         </div>
       </div>
+      <div class="sample-modal-scrim" id="sampleModalScrim">
+        <div class="sample-modal" role="dialog" aria-modal="true" aria-labelledby="sampleModalTitle">
+          <div class="sample-modal-handle"></div>
+          <div class="sample-step" id="sampleEligibilityStep">
+            <div class="sample-modal-head">
+              <div class="sample-modal-title"><h3 id="sampleModalTitle">Free Sample</h3><p>Priority sample fulfilled through the official store</p></div>
+              <button class="sample-modal-close" data-action="sample-modal-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div class="sample-product"><img id="sampleModalImg" alt=""><div><div class="sample-product-name" id="sampleModalName"></div><div class="sample-product-store" id="sampleModalStore"></div></div></div>
+            <div class="sample-eligibility">
+              <div class="sample-eligibility-head"><span>Sample Eligibility</span><span class="sample-met">Requirement met</span></div>
+              <div class="sample-metrics"><div class="sample-metric"><span>Your 30d GMV</span><strong>$1.7K</strong></div><div class="sample-metric"><span>Required</span><strong>&gt;$1.0K</strong></div></div>
+              <div class="sample-progress"><i></i></div><div class="sample-update">TikTok Shop GMV · Updated today</div>
+            </div>
+            <button class="sample-claim" id="sampleModalClaim">Claim Free Sample</button>
+          </div>
+          <div class="sample-step" id="sampleSkuStep" hidden>
+            <div class="sample-sku-head"><button class="sample-sku-back" data-action="sample-sku-back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="sample-sku-heading"><h3>Choose a SKU</h3><p>Select the sample variation you want</p></div><button class="sample-sku-x" data-action="sample-modal-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+            <div class="sample-sku-product"><img id="sampleSkuImg" alt=""><div><div class="sample-sku-product-name" id="sampleSkuName"></div><div class="sample-sku-selected" id="sampleSkuSelected">Berry · 30 servings</div><div class="sample-sku-store" id="sampleSkuStore"></div></div></div>
+            <div class="sample-option-label">Flavor</div><div class="sample-flavors"><button class="sample-flavor on" data-action="sample-flavor" data-value="Berry"><i></i>Berry</button><button class="sample-flavor" data-action="sample-flavor" data-value="Lemon"><i></i>Lemon</button><button class="sample-flavor" data-action="sample-flavor" data-value="Unflavored"><i></i>Unflavored</button></div>
+            <div class="sample-option-label">Pack size</div><div class="sample-packs"><button class="sample-pack on" data-action="sample-pack" data-value="30 servings">30 servings</button><button class="sample-pack" data-action="sample-pack" data-value="60 servings" disabled>60 servings</button></div>
+            <button class="sample-confirm" id="sampleConfirm">Confirm Sample Request</button>
+          </div>
+          <div class="sample-step sample-success" id="sampleSuccessStep" hidden>
+            <div class="sample-success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>
+            <h3>Sample Request Submitted</h3><div class="sample-success-sub">Track your sample status and shipping updates in TikTok Shop.</div>
+            <div class="sample-success-product"><img id="sampleSuccessImg" alt=""><div><div class="sample-success-name" id="sampleSuccessName"></div><div class="sample-success-state">Request submitted</div><div class="sample-success-sku" id="sampleSuccessSku"></div></div></div>
+            <button class="sample-back-product" id="sampleBackProduct">Back to Product</button>
+          </div>
+        </div>
+      </div>
       <div class="confetti" id="confetti"></div>
 
       <div class="splash" id="splash">
@@ -3312,6 +3366,29 @@ function openModal(icon,h,p,cta,fn,danger){
   btn.id='modalGo'; btn.textContent=cta; btn.className='btn '+(danger?'danger':'pri');
   btn.onclick=()=>{ $('#modalScrim').classList.remove('on'); fn&&fn(); };
   $('#modalScrim').classList.add('on');
+}
+function openSampleModal(id){
+  const p=PRODUCTS[id]; if(!p)return;
+  $('#sampleModalImg').src=p.img; $('#sampleModalImg').alt=p.name;
+  $('#sampleModalName').textContent=p.name;
+  $('#sampleModalStore').textContent=id==='sunserum'?'SKIN1004 Official':id==='bareanat'?'Bare Official':'Official Store';
+  $('#sampleSkuImg').src=p.img; $('#sampleSkuImg').alt=p.name; $('#sampleSkuName').textContent=p.name;
+  $('#sampleSuccessImg').src=p.img; $('#sampleSuccessImg').alt=p.name; $('#sampleSuccessName').textContent=p.name;
+  $('#sampleSkuStore').textContent=$('#sampleModalStore').textContent;
+  $('#sampleSkuSelected').textContent='Berry · 30 servings';
+  $$('.sample-flavor').forEach((x,i)=>x.classList.toggle('on',i===0)); $$('.sample-pack').forEach((x,i)=>x.classList.toggle('on',i===0));
+  $('#sampleEligibilityStep').hidden=false; $('#sampleSkuStep').hidden=true; $('#sampleSuccessStep').hidden=true;
+  $('#sampleModalClaim').onclick=()=>{ $('#sampleEligibilityStep').hidden=true; $('#sampleSkuStep').hidden=false; };
+  $('#sampleConfirm').onclick=()=>{
+    const flavor=$('.sample-flavor.on')?.dataset.value||'Berry', pack=$('.sample-pack.on')?.dataset.value||'30 servings';
+    $('#sampleSuccessSku').textContent=flavor+' · '+pack;
+    $('#sampleSkuStep').hidden=true; $('#sampleSuccessStep').hidden=false;
+  };
+  $('#sampleBackProduct').onclick=()=>{
+    $('#sampleModalScrim').classList.remove('on'); state.samples[id]=true;
+    popPage(); renderProd(id); setTimeout(()=>toast('Sample request submitted ✓','acc'),200);
+  };
+  $('#sampleModalScrim').classList.add('on');
 }
 
 /* ================= tasks ================= */
@@ -4479,11 +4556,15 @@ document.addEventListener('click',e=>{
     case 'prod-plan':{ const id=el.dataset.id; state.planned[id]=true; const p=PRODUCTS[id];
       addPlanTask('Film: '+p.name.split('·')[0].trim(),'From the product board'); popPage();
       toast('Added — film kit is on your plan 🎬'); break; }
-    case 'req-sample':{ const id=el.dataset.id; const p=PRODUCTS[id];
-      openModal('🎁','Request a free sample?','Lumi sends the request and chases shipping — you’ll see it in Sample watch.','Request it',()=>{
-        state.samples[id]=true; popPage(); renderProd(id);
-        setTimeout(()=>toast('Requested — I’ll chase the shipping ✓','acc'),200);
-      }); break; }
+    case 'req-sample': openSampleModal(el.dataset.id); break;
+    case 'sample-modal-close': $('#sampleModalScrim').classList.remove('on'); break;
+    case 'sample-sku-back': $('#sampleSkuStep').hidden=true; $('#sampleEligibilityStep').hidden=false; break;
+    case 'sample-flavor':
+      $$('.sample-flavor').forEach(x=>x.classList.toggle('on',x===el));
+      $('#sampleSkuSelected').textContent=el.dataset.value+' · '+($('.sample-pack.on')?.dataset.value||'30 servings'); break;
+    case 'sample-pack':
+      if(el.disabled)break; $$('.sample-pack').forEach(x=>x.classList.toggle('on',x===el));
+      $('#sampleSkuSelected').textContent=($('.sample-flavor.on')?.dataset.value||'Berry')+' · '+el.dataset.value; break;
     case 'remake':{ closeSheets(); openSheet('sh-script'); toast('Structure loaded into your script ✓','acc'); break; }
     case 'approve-lume':
       openModal('✉️','Send this reply to Lumé?','Lumi sends it from your Gmail and watches for their reply — then drafts the follow-up too.','Send it',()=>{
